@@ -33,3 +33,9 @@ _backups/
 backups/
 _backup*/
 logs/
+
+# Setup profesional
+*.bak
+*.tmp
+_backup_*/
+*.zip

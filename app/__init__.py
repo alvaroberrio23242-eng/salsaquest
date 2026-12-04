@@ -80,6 +80,16 @@ def crear_app():
             response.headers['Expires'] = '0'
         return response
 
+    # --- Fase 2: health + errors (insertado automaticamente) ---
+    try:
+        from app.health import health_bp
+        from app.errors import register_error_handlers
+        app.register_blueprint(health_bp)
+        register_error_handlers(app)
+    except ImportError as _e_fase2:
+        import sys
+        print(f'Warning Fase 2: {_e_fase2}', file=sys.stderr)
+
     return app
 
 # Alias para compatibilidad si alguna parte del proyecto busca 'create_app'
