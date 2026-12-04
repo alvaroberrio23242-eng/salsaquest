@@ -1,0 +1,153 @@
+/* Ruta Salsera v2 - design system aplicado */
+
+/* Import de tokens */
+@import url('design/tokens.css');
+@import url('design/components.css');
+
+/* Navbar mejorada */
+.navbar-glass {
+  background: rgba(15, 23, 42, 0.92) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(230, 57, 70, 0.3) !important;
+  padding: 12px 24px;
+  transition: all 0.2s;
+}
+.navbar-glass .nav-link {
+  color: var(--rs-text) !important;
+  font-weight: 500;
+  padding: 8px 14px !important;
+  border-radius: 8px;
+  transition: all 0.15s;
+}
+.navbar-glass .nav-link:hover,
+.navbar-glass .nav-link.active {
+  background: rgba(230, 57, 70, 0.15);
+  color: var(--rs-red-light) !important;
+}
+
+/* Hero mejorado */
+.hero-glass-box {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98)) !important;
+  border: 1px solid rgba(230, 57, 70, 0.3) !important;
+  border-radius: 24px !important;
+  padding: 48px 32px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(230, 57, 70, 0.1) !important;
+  position: relative;
+  overflow: hidden;
+}
+.hero-glass-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--rs-red), var(--rs-blue-light), var(--rs-red));
+}
+.neon-title-hero {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #fff 0%, var(--rs-red-light) 50%, var(--rs-red) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 40px rgba(230, 57, 70, 0.3);
+}
+.hero-slogan-pulse {
+  font-size: 1.25rem;
+  color: var(--rs-blue-light);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* Titulos de seccion */
+.titulo-seccion-glass {
+  color: var(--rs-text);
+  font-weight: 800;
+  font-size: 1.75rem;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--rs-red);
+  margin-bottom: 24px;
+  display: inline-block;
+}
+
+/* Cards del timeline */
+#timeline-container .card {
+  background: var(--rs-bg-card) !important;
+  border: 1px solid var(--rs-border) !important;
+  border-radius: 16px !important;
+  border-top: 4px solid var(--rs-red) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+  transition: transform 0.18s, box-shadow 0.18s !important;
+}
+#timeline-container .card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Botones CTA */
+.btn-warning {
+  background: linear-gradient(135deg, var(--rs-red), var(--rs-red-dark)) !important;
+  border: none !important;
+  color: white !important;
+  font-weight: 700 !important;
+  padding: 10px 20px !important;
+  box-shadow: 0 4px 16px rgba(230, 57, 70, 0.3) !important;
+  transition: all 0.15s !important;
+}
+.btn-warning:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(230, 57, 70, 0.5) !important;
+  color: white !important;
+}
+
+/* Badge de reto diario */
+.badge.bg-danger {
+  background: linear-gradient(135deg, var(--rs-red), var(--rs-red-dark)) !important;
+  padding: 6px 14px !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(230, 57, 70, 0.4);
+}
+
+/* Footer */
+.site-footer {
+  background: rgba(15, 23, 42, 0.95) !important;
+  backdrop-filter: blur(14px);
+  border-top: 2px solid rgba(230, 57, 70, 0.3) !important;
+  padding: 32px 24px 16px;
+  margin-top: 64px;
+}
+
+/* Body backgrounds */
+body {
+  background: var(--rs-bg);
+  color: var(--rs-text);
+  min-height: 100vh;
+  font-family: var(--rs-font-sans);
+}
+
+/* Card-glass generico */
+.card-glass {
+  background: rgba(30, 41, 59, 0.85) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--rs-border) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Animaciones sutiles */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-glass-box { padding: 32px 20px !important; }
+  .navbar-glass { padding: 8px 16px; }
+  .neon-title-hero { font-size: 2.5rem; }
+}
