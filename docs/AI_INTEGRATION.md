@@ -1,28 +1,28 @@
 # INTEGRACION IA - RUTA SALSERA
 
-## Estado actual: STUB OFFLINE
+## Estado (2026-12-04): DIFERIDA
 
-- NO importa anthropic
-- NO instancia cliente
-- NO lee ANTHROPIC_API_KEY
-- SI tiene generar_dato_curioso() con datos hardcodeados
+- ia_service.py: stub offline
 - Consumidores: 0
+- anthropic en requirements pero NO importado en codigo
+- .env tiene ANTHROPIC_API_KEY sin uso
 
-**DEC-002:** NO activar IA en esta fase. Diferida a Fase 4.
+## Decision (DEC-002)
 
-## Si se activa en el futuro
+IA diferida a Fase 4. Requiere credito Anthropic (~5 USD).
 
-Controles P0 obligatorios:
-- timeout de conexion y lectura
-- max_tokens por operacion
-- rate limiting por usuario
-- login_required en endpoints
-- manejo de errores sin filtrar detalles
+## Cuando se active - controles P0 obligatorios
 
-## Reglas de negocio IA
+- timeout=30.0 en cliente
+- max_tokens=200
+- max_retries=2
+- Rate limit 10/hour por usuario
+- @login_required en endpoints IA
+- Tests: 401, 429, timeout, sin API key
+- Fallback a DATOS_POR_NODO si falla
+- Logs sin API key ni prompts
 
-1. Priorizar datos de la plataforma
-2. NO inventar eventos/precios/horarios
-3. Reconocer cuando no hay info suficiente
-4. Citar fuente cuando dependa de ella
-5. Fallback offline cuando Anthropic falle
+## Ver tambien
+
+- docs/EVIDENCE_MODEL.md
+- _direccion/DECISIONS.md (DEC-002)
