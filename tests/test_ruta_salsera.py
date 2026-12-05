@@ -12,7 +12,6 @@ Cobertura:
 
 import json
 
-
 # ── T-RS-01: Ruta HTML 返回 200 ──────────────────────────────────
 
 def test_ruta_salsera_returns_200(client):

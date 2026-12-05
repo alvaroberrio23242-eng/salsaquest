@@ -2,7 +2,6 @@
 Tests de humo. Verifican que la app arranca y responde.
 No requieren base de datos real (usan SQLite en memoria o mocks).
 """
-import pytest
 
 
 def test_app_creates(client):

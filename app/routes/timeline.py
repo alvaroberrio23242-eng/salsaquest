@@ -1,15 +1,15 @@
+import re
+
 from flask import Blueprint, jsonify
 
 from app import db
 from app.models.timeline_data import TimelineData
 from app.models.timeline_events_data import (
-    COLUMNAS_MODELO,
     EVENTOS_TIMELINE,
     _anio_numerico,
     credito_por_titulo,
     filtrar_columnas,
 )
-import re
 
 timeline_bp = Blueprint('timeline', __name__)
 

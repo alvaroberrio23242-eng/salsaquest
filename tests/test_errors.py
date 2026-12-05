@@ -1,5 +1,4 @@
 """Tests de los manejadores de error."""
-import pytest
 
 
 def test_404_handler_json(client):

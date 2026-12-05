@@ -1,10 +1,9 @@
-"""Tests de los schemas de validacion."""
-import pytest
+﻿"""Tests de los schemas de validacion."""
 from app.schemas import (
-    validate_required,
-    validate_max_length,
-    validate_email,
     sanitize_string,
+    validate_email,
+    validate_max_length,
+    validate_required,
 )
 
 
@@ -25,17 +24,17 @@ class TestValidateRequired:
         assert "vacio" in err
 
     def test_none_value(self):
-        ok, err = validate_required({"a": None}, ["a"])
+        ok, _err = validate_required({"a": None}, ["a"])
         assert ok is False
 
     def test_not_dict(self):
-        ok, err = validate_required("no soy dict", ["a"])
+        ok, _err = validate_required("no soy dict", ["a"])
         assert ok is False
 
 
 class TestValidateMaxLength:
     def test_within_limit(self):
-        ok, err = validate_max_length({"a": "hola"}, {"a": 10})
+        ok, _err = validate_max_length({"a": "hola"}, {"a": 10})
         assert ok is True
 
     def test_exceeds_limit(self):
@@ -44,7 +43,7 @@ class TestValidateMaxLength:
         assert "excede" in err
 
     def test_field_not_present(self):
-        ok, err = validate_max_length({}, {"a": 10})
+        ok, _err = validate_max_length({}, {"a": 10})
         assert ok is True
 
 

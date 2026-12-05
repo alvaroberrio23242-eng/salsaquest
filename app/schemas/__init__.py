@@ -1,11 +1,11 @@
-"""
+﻿"""
 Schemas de validacion ligeros. Sin dependencias externas.
 Uso: result, error = validate_required(data, ["username", "password"])
 """
-from typing import Any, Optional
+from typing import Any
 
 
-def validate_required(data: dict, required_fields: list[str]) -> tuple[bool, Optional[str]]:
+def validate_required(data: dict, required_fields: list[str]) -> tuple[bool, str | None]:
     """Valida que los campos requeridos existan y no esten vacios."""
     if not isinstance(data, dict):
         return False, "Los datos deben ser un objeto JSON"
@@ -20,11 +20,10 @@ def validate_required(data: dict, required_fields: list[str]) -> tuple[bool, Opt
     return True, None
 
 
-def validate_max_length(data: dict, max_lengths: dict[str, int]) -> tuple[bool, Optional[str]]:
+def validate_max_length(data: dict, max_lengths: dict[str, int]) -> tuple[bool, str | None]:
     """Valida longitud maxima de campos especificos."""
     for field, max_len in max_lengths.items():
-        if field in data and isinstance(data[field], str):
-            if len(data[field]) > max_len:
+        if field in data and isinstance(data[field], str) and len(data[field]) > max_len:
                 return False, f"El campo '{field}' excede {max_len} caracteres"
     return True, None
 
@@ -43,3 +42,4 @@ def sanitize_string(value: Any, max_length: int = 500) -> str:
         return ""
     s = str(value).strip()
     return s[:max_length]
+

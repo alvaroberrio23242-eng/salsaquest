@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class EvidenceLevel(str, Enum):
     VERIFIED_PRIMARY = "verified_primary"
     VERIFIED_SECONDARY = "verified_secondary"

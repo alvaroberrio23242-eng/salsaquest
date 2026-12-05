@@ -1,22 +1,23 @@
-"""
-Inicialización de la aplicación Flask y configuración de extensiones/blueprints.
+﻿"""
+InicializaciÃ³n de la aplicaciÃ³n Flask y configuraciÃ³n de extensiones/blueprints.
 """
 
 import os
 from datetime import timedelta
+
 from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
+from flask_sqlalchemy import SQLAlchemy
 
 # Instancia global de SQLAlchemy
 db = SQLAlchemy()
 login_manager = LoginManager()
 
 def crear_app():
-    """Crea y configura la instancia de la aplicación Flask."""
+    """Crea y configura la instancia de la aplicaciÃ³n Flask."""
     app = Flask(__name__)
 
-    # Configuración básica y de la clave secreta
+    # ConfiguraciÃ³n bÃ¡sica y de la clave secreta
     base_dir = os.path.abspath(os.path.dirname(__file__))
     secret_key = os.environ.get('SECRET_KEY')
     if not secret_key:
@@ -26,7 +27,7 @@ def crear_app():
         )
     app.config['SECRET_KEY'] = secret_key
 
-    # Configuración dinámica de la Base de Datos (PostgreSQL en Render / SQLite local)
+    # ConfiguraciÃ³n dinÃ¡mica de la Base de Datos (PostgreSQL en Render / SQLite local)
     db_url = os.environ.get('DATABASE_URL')
     if db_url:
         if db_url.startswith("postgres://"):
@@ -37,7 +38,7 @@ def crear_app():
 
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-    # "Recordar acceso": cuánto dura la cookie de sesión persistente
+    # "Recordar acceso": cuÃ¡nto dura la cookie de sesiÃ³n persistente
     app.config['REMEMBER_COOKIE_DURATION'] = timedelta(days=30)
 
     # Inicializar extensiones
@@ -51,10 +52,10 @@ def crear_app():
         return User.query.get(int(user_id))
 
     # Importar y registrar todos los Blueprints
-    from app.routes.main import main_bp
     from app.routes.auth import auth_bp
-    from app.routes.timeline import timeline_bp
     from app.routes.content import content_bp
+    from app.routes.main import main_bp
+    from app.routes.timeline import timeline_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
@@ -63,9 +64,7 @@ def crear_app():
 
     # Crear tablas en la base de datos si no existen al arrancar
     with app.app_context():
-        from app.models.timeline_data import TimelineData
         from app.models.user import User
-        from app.models.visit_counter import VisitCounter
         db.create_all()
 
     # --- Cache-Control headers ---
@@ -82,8 +81,8 @@ def crear_app():
 
     # --- Fase 2: health + errors (insertado automaticamente) ---
     try:
-        from app.health import health_bp
         from app.errors import register_error_handlers
+        from app.health import health_bp
         app.register_blueprint(health_bp)
         register_error_handlers(app)
     except ImportError as _e_fase2:
