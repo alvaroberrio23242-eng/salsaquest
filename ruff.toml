@@ -1,0 +1,10 @@
+﻿# Configuración de Ruff para Ruta Salsera
+# Falsos positivos o reglas que no aplican a Flask
+
+[lint]
+# Ignorar captura ciega de excepciones (es intencional en Flask)
+ignore = ["BLE001"]
+
+[lint.per-file-ignores]
+# Ignorar import sin usar en el archivo de inicialización (el load_user lo usa)
+"app/__init__.py" = ["F401"]

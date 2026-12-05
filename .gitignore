@@ -39,3 +39,6 @@ logs/
 *.tmp
 _backup_*/
 *.zip
+
+# Backups locales de scripts
+backup_*/

@@ -1,4 +1,4 @@
-﻿name: CI
+name: CI
 
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
       - name: Run tests
         env:
           SECRET_KEY: test-secret-key-for-ci-only-not-real
-          DATABASE_URL: sqlite:///:memory:
+          DATABASE_URL: "sqlite:///:memory:"
           FLASK_ENV: testing
         run: |
           pytest -v --tb=short
