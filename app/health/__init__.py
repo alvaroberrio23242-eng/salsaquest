@@ -1,4 +1,4 @@
-﻿"""
+"""
 Health check endpoint. No requiere autenticacion.
 Verifica que la app responde y muestra el commit desplegado.
 """

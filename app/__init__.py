@@ -1,5 +1,5 @@
-﻿"""
-InicializaciÃ³n de la aplicaciÃ³n Flask y configuraciÃ³n de extensiones/blueprints.
+"""
+Inicialización de la aplicación Flask y configuración de extensiones/blueprints.
 """
 
 import os
@@ -14,10 +14,10 @@ db = SQLAlchemy()
 login_manager = LoginManager()
 
 def crear_app():
-    """Crea y configura la instancia de la aplicaciÃ³n Flask."""
+    """Crea y configura la instancia de la aplicación Flask."""
     app = Flask(__name__)
 
-    # ConfiguraciÃ³n bÃ¡sica y de la clave secreta
+    # Configuración básica y de la clave secreta
     base_dir = os.path.abspath(os.path.dirname(__file__))
     secret_key = os.environ.get('SECRET_KEY')
     if not secret_key:
@@ -27,7 +27,7 @@ def crear_app():
         )
     app.config['SECRET_KEY'] = secret_key
 
-    # ConfiguraciÃ³n dinÃ¡mica de la Base de Datos (PostgreSQL en Render / SQLite local)
+    # Configuración dinámica de la Base de Datos (PostgreSQL en Render / SQLite local)
     db_url = os.environ.get('DATABASE_URL')
     if db_url:
         if db_url.startswith("postgres://"):
@@ -38,7 +38,7 @@ def crear_app():
 
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-    # "Recordar acceso": cuÃ¡nto dura la cookie de sesiÃ³n persistente
+    # "Recordar acceso": cuánto dura la cookie de sesión persistente
     app.config['REMEMBER_COOKIE_DURATION'] = timedelta(days=30)
 
     # Inicializar extensiones

@@ -1,4 +1,4 @@
-﻿# Configuración de Ruff para Ruta Salsera
+# Configuración de Ruff para Ruta Salsera
 # Falsos positivos o reglas que no aplican a Flask
 
 [lint]

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Schemas de validacion ligeros. Sin dependencias externas.
 Uso: result, error = validate_required(data, ["username", "password"])
 """

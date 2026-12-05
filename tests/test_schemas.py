@@ -1,4 +1,4 @@
-﻿"""Tests de los schemas de validacion."""
+"""Tests de los schemas de validacion."""
 from app.schemas import (
     sanitize_string,
     validate_email,

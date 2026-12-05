@@ -10,11 +10,11 @@ from app import db
 from app.models.user import User
 from app.models.visit_counter import VisitCounter
 
-# DefiniciÃ³n unificada del Blueprint
+# Definición unificada del Blueprint
 auth_bp = Blueprint('auth_bp', __name__)
 
 # ==========================================
-# 1. AUTENTICACIÃ“N TRADICIONAL (Login/Register)
+# 1. AUTENTICACIÓN TRADICIONAL (Login/Register)
 # ==========================================
 
 @auth_bp.route('/auth/register', methods=['POST'])
@@ -30,10 +30,10 @@ def register():
 
     # Verificar existencia previa
     if User.query.filter_by(username=username).first():
-        return jsonify({'success': False, 'message': 'El nombre de usuario ya estÃ¡ registrado.'}), 400
+        return jsonify({'success': False, 'message': 'El nombre de usuario ya está registrado.'}), 400
 
     if User.query.filter_by(email=email).first():
-        return jsonify({'success': False, 'message': 'El correo electrÃ³nico ya estÃ¡ registrado.'}), 400
+        return jsonify({'success': False, 'message': 'El correo electrónico ya está registrado.'}), 400
 
     # Crear usuario completo
     nuevo_usuario = User(
@@ -50,7 +50,7 @@ def register():
 
     return jsonify({
         'success': True,
-        'message': f'Â¡Bienvenido a SalsaQuest, {username}!',
+        'message': f'¡Bienvenido a SalsaQuest, {username}!',
         'user': {'username': username, 'score': nuevo_usuario.score}
     }), 201
 
@@ -66,13 +66,13 @@ def login():
     user = User.query.filter_by(username=username).first()
 
     if not user or not user.check_password(password):
-        return jsonify({'success': False, 'message': 'Usuario o contraseÃ±a incorrectos.'}), 401
+        return jsonify({'success': False, 'message': 'Usuario o contraseña incorrectos.'}), 401
 
     login_user(user, remember=recordarme)
 
     return jsonify({
         'success': True,
-        'message': f'Â¡Hola de nuevo, {user.username}!',
+        'message': f'¡Hola de nuevo, {user.username}!',
         'user': {'username': user.username, 'score': user.score}
     }), 200
 
@@ -81,7 +81,7 @@ def login():
 @login_required
 def logout():
     logout_user()
-    return jsonify({'success': True, 'message': 'SesiÃ³n cerrada correctamente.'})
+    return jsonify({'success': True, 'message': 'Sesión cerrada correctamente.'})
 
 
 @auth_bp.route('/auth/current_user', methods=['GET'])
@@ -129,7 +129,7 @@ def _validar_payload_leaderboard(data):
     if not hay_datos_reales:
         return None, 'Debe enviar al menos un campo con datos.'
 
-    nombre = data.get('nombre_jugador') or data.get('username') or 'Salsero AnÃ³nimo'
+    nombre = data.get('nombre_jugador') or data.get('username') or 'Salsero Anónimo'
     if not isinstance(nombre, str):
         return None, 'El nombre debe ser texto.'
     nombre = nombre.strip()
@@ -138,11 +138,11 @@ def _validar_payload_leaderboard(data):
 
     whatsapp = data.get('whatsapp', '')
     if not isinstance(whatsapp, str) or len(whatsapp) > 20:
-        return None, 'WhatsApp inválido (mÃ¡ximo 20 caracteres).'
+        return None, 'WhatsApp inválido (máximo 20 caracteres).'
 
     email = data.get('email', '')
     if not isinstance(email, str) or len(email) > 120:
-        return None, 'Email inválido (mÃ¡ximo 120 caracteres).'
+        return None, 'Email inválido (máximo 120 caracteres).'
     if email and not _EMAIL_RE.match(email):
         return None, 'Email inválido.'
 
@@ -156,7 +156,7 @@ def _validar_payload_leaderboard(data):
         return None, 'acepta_promociones debe ser booleano.'
 
     return {
-        'nombre': nombre or 'Salsero AnÃ³nimo',
+        'nombre': nombre or 'Salsero Anónimo',
         'whatsapp': whatsapp,
         'email': email,
         'puntaje': puntaje,
@@ -166,7 +166,7 @@ def _validar_payload_leaderboard(data):
 
 @auth_bp.route('/api/leaderboard', methods=['POST'])
 def registrar_usuario_o_puntaje():
-    """Recibe los datos del modal de registro rÃ¡pido / captura de WhatsApp."""
+    """Recibe los datos del modal de registro rápido / captura de WhatsApp."""
     data = request.get_json(silent=True)
     if data is None:
         if request.get_data():
@@ -194,7 +194,7 @@ def registrar_usuario_o_puntaje():
         db.session.commit()
 
         return jsonify({
-            'mensaje': 'Â¡Usuario registrado correctamente!'
+            'mensaje': '¡Usuario registrado correctamente!'
         }), 201
 
     except Exception as e:
@@ -246,7 +246,7 @@ def admin_login():
             login_user(user, remember=recordarme)
             return redirect(url_for('auth_bp.admin_panel'))
 
-        error = 'Usuario o contraseÃ±a incorrectos, o esta cuenta no tiene acceso de administrador.'
+        error = 'Usuario o contraseña incorrectos, o esta cuenta no tiene acceso de administrador.'
 
     return render_template('admin_login.html', error=error)
 
