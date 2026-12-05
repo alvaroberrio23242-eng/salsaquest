@@ -2,8 +2,8 @@
 
 Plataforma cultural salsera de Medellin.
 
-Stack: Python 3.13, Flask 3.1, PostgreSQL, pytest (27 tests), GitHub Actions.
+Stack: Python 3.13, Flask 3.1, PostgreSQL, pytest, GitHub Actions.
 
-Tests: 27/27 PASSED.
+[![CI](https://github.com/alvaroberrio23242-eng/salsaquest/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alvaroberrio23242-eng/salsaquest/actions/workflows/ci.yml)
 
 Health: /health y /health/ready.
