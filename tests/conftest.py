@@ -13,6 +13,7 @@ if _root not in sys.path:
 
 # Cargar .variables de entorno antes de importar la app
 from dotenv import load_dotenv
+
 load_dotenv(Path(_root) / ".env")
 
 # Fase A: los tests NUNCA tocan la BD local (sonhavana.db).
@@ -24,7 +25,9 @@ TEST_DB_URI = "sqlite:///:memory:"
 os.environ["DATABASE_URL"] = TEST_DB_URI
 
 import pytest
-from app import crear_app, db as _db
+
+from app import crear_app
+from app import db as _db
 
 
 @pytest.fixture(scope="session")

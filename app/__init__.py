@@ -4,9 +4,10 @@ Inicialización de la aplicación Flask y configuración de extensiones/blueprin
 
 import os
 from datetime import timedelta
+
 from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
+from flask_sqlalchemy import SQLAlchemy
 
 # Instancia global de SQLAlchemy
 db = SQLAlchemy()
@@ -51,10 +52,10 @@ def crear_app():
         return User.query.get(int(user_id))
 
     # Importar y registrar todos los Blueprints
-    from app.routes.main import main_bp
     from app.routes.auth import auth_bp
-    from app.routes.timeline import timeline_bp
     from app.routes.content import content_bp
+    from app.routes.main import main_bp
+    from app.routes.timeline import timeline_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
@@ -63,9 +64,7 @@ def crear_app():
 
     # Crear tablas en la base de datos si no existen al arrancar
     with app.app_context():
-        from app.models.timeline_data import TimelineData
         from app.models.user import User
-        from app.models.visit_counter import VisitCounter
         db.create_all()
 
     # --- Cache-Control headers ---
@@ -79,6 +78,16 @@ def crear_app():
             response.headers['Pragma'] = 'no-cache'
             response.headers['Expires'] = '0'
         return response
+
+    # --- Fase 2: health + errors (insertado automaticamente) ---
+    try:
+        from app.errors import register_error_handlers
+        from app.health import health_bp
+        app.register_blueprint(health_bp)
+        register_error_handlers(app)
+    except ImportError as _e_fase2:
+        import sys
+        print(f'Warning Fase 2: {_e_fase2}', file=sys.stderr)
 
     return app
 

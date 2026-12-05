@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}SalsaQuest{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
     <meta name="description" content="{% block meta_description %}SalsaQuest: el museo interactivo de la cultura salsera. Línea del tiempo histórica, artistas, música, trivia y más.{% endblock %}">
 
     <!-- Open Graph -->
@@ -70,6 +71,7 @@
     }
     </script>
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ruta-salsera-v2.css') }}?v=20261204">
     {% block extra_css %}{% endblock %}
 </head>
 <body>

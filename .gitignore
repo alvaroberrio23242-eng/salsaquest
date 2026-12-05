@@ -27,3 +27,18 @@ app/static/videos/originales_backup/
 app/static/videos/originales_sin_comprimir/
 
 _backups/
+
+# respaldos y logs locales
+*.bak*
+backups/
+_backup*/
+logs/
+
+# Setup profesional
+*.bak
+*.tmp
+_backup_*/
+*.zip
+
+# Backups locales de scripts
+backup_*/

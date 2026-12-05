@@ -1,0 +1,234 @@
+
+  app\models\content_data.py:1168:MEDELLIN_BARES = [
+  app\models\content_data.py:1169:    {
+> app\models\content_data.py:1170:        "slug": "son-havana-laureles",
+  app\models\content_data.py:1171:        "nombre": "Son Havana (Laureles)",
+  app\models\content_data.py:1172:        "direccion": "Cra. 73 # 44-56, Laureles, Medellín",
+  app\models\ruta_salsera_data.py:746:# Coordenadas verificadas de content_data.py MEDELLIN_BARES.
+  app\models\ruta_salsera_data.py:747:
+> app\models\ruta_salsera_data.py:748:RUTA_LUGARES = [{'id': 'el-tibiri',
+  app\models\ruta_salsera_data.py:749:  'name': 'El Tíbiri Tábara',
+  app\models\ruta_salsera_data.py:750:  'type': 'bar',
+  app\models\ruta_salsera_data.py:752:  'neighborhood': 'Laureles',
+  app\models\ruta_salsera_data.py:753:  'city': 'Medellín',
+> app\models\ruta_salsera_data.py:754:  'coordinates': {'lat': 6.2489, 'lng': -75.5926},
+  app\models\ruta_salsera_data.py:755:  'phone': '+57 310 8495461',
+  app\models\ruta_salsera_data.py:756:  'whatsapp_url': 'https://wa.me/573108495461',
+  app\models\ruta_salsera_data.py:777:                  'source': 'TripAdvisor',
+  app\models\ruta_salsera_data.py:778:                  'url': None}},
+> app\models\ruta_salsera_data.py:779: {'id': 'son-havana-laureles',
+  app\models\ruta_salsera_data.py:780:  'name': 'Son Havana',
+  app\models\ruta_salsera_data.py:781:  'type': 'club',
+  app\models\ruta_salsera_data.py:783:  'neighborhood': 'Laureles',
+  app\models\ruta_salsera_data.py:784:  'city': 'Medellín',
+> app\models\ruta_salsera_data.py:785:  'coordinates': {'lat': 6.2477, 'lng': -75.591},
+  app\models\ruta_salsera_data.py:786:  'phone': '+57 311 339-7175',
+  app\models\ruta_salsera_data.py:787:  'whatsapp_url': 'https://wa.me/573105156550',
+  app\models\ruta_salsera_data.py:816:  'neighborhood': 'Centro',
+  app\models\ruta_salsera_data.py:817:  'city': 'Medellín',
+> app\models\ruta_salsera_data.py:818:  'coordinates': {'lat': 6.2298, 'lng': -75.5847},
+  app\models\ruta_salsera_data.py:819:  'phone': '+57 310 4593267',
+  app\models\ruta_salsera_data.py:820:  'whatsapp_url': None,
+  app\models\ruta_salsera_data.py:847:  'neighborhood': 'Centro',
+  app\models\ruta_salsera_data.py:848:  'city': 'Medellín',
+> app\models\ruta_salsera_data.py:849:  'coordinates': None,
+  app\models\ruta_salsera_data.py:850:  'phone': '3155304125',
+  app\models\ruta_salsera_data.py:851:  'whatsapp_url': None,
+  app\models\ruta_salsera_data.py:879:  'neighborhood': 'San Juan',
+  app\models\ruta_salsera_data.py:880:  'city': 'Medellín',
+> app\models\ruta_salsera_data.py:881:  'coordinates': None,
+  app\models\ruta_salsera_data.py:882:  'phone': None,
+  app\models\ruta_salsera_data.py:883:  'whatsapp_url': None,
+  app\models\ruta_salsera_data.py:919:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Cl.+66a+%2355-116%2C+Medell%C3%ADn',
+  app\models\ruta_salsera_data.py:920:                     'tripadvisor': None},
+> app\models\ruta_salsera_data.py:921:  'coordinates': None,
+  app\models\ruta_salsera_data.py:922:  'description': 'Bar especializado en salsa, con pista de baile y referencias de música en vivo.',
+  app\models\ruta_salsera_data.py:923:  'music_style': 'Salsa',
+  app\models\ruta_salsera_data.py:951:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Cra+67+%23104b-10%2C+Medell%C3%ADn',
+  app\models\ruta_salsera_data.py:952:                     'tripadvisor': None},
+> app\models\ruta_salsera_data.py:953:  'coordinates': None,
+  app\models\ruta_salsera_data.py:954:  'description': 'Salsa bar ubicado en Tejelo.',
+  app\models\ruta_salsera_data.py:955:  'music_style': 'Salsa',
+  app\models\ruta_salsera_data.py:983:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Cl.+92+%2350+B-59%2C+Medell%C3%ADn',
+  app\models\ruta_salsera_data.py:984:                     'tripadvisor': None},
+> app\models\ruta_salsera_data.py:985:  'coordinates': None,
+  app\models\ruta_salsera_data.py:986:  'description': 'Salsa bar con referencias específicas a salsa romántica.',
+  app\models\ruta_salsera_data.py:987:  'music_style': 'Salsa romántica',
+  app\models\ruta_salsera_data.py:1015:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Cra.+36+%2310a-71%2C+Medell%C3%ADn',
+  app\models\ruta_salsera_data.py:1016:                     'tripadvisor': None},
+> app\models\ruta_salsera_data.py:1017:  'coordinates': None,
+  app\models\ruta_salsera_data.py:1018:  'description': 'Bar de El Poblado con categoría de salsa.',
+  app\models\ruta_salsera_data.py:1019:  'music_style': 'Salsa y música latina',
+  app\models\ruta_salsera_data.py:1047:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Calle+9+%2343b-36%2C+Medell%C3%ADn',
+  app\models\ruta_salsera_data.py:1048:                     'tripadvisor': None},
+> app\models\ruta_salsera_data.py:1049:  'coordinates': None,
+  app\models\ruta_salsera_data.py:1050:  'description': 'Bar del Parque del Poblado con salsa y sonidos latinos.',
+  app\models\ruta_salsera_data.py:1051:  'music_style': 'Salsa y sonidos latinos',
+  app\models\ruta_salsera_data.py:1078:  'whatsapp_url': None,
+  app\models\ruta_salsera_data.py:1079:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Cra.+47+%2351-70%2C+Bello', 'tripadvisor': None},
+> app\models\ruta_salsera_data.py:1080:  'coordinates': None,
+  app\models\ruta_salsera_data.py:1081:  'description': 'Salsa bar de Bello.',
+  app\models\ruta_salsera_data.py:1082:  'music_style': 'Salsa',
+  app\models\ruta_salsera_data.py:1109:  'whatsapp_url': None,
+  app\models\ruta_salsera_data.py:1110:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Cl.+35+%2352-11%2C+Bello', 'tripadvisor': None},
+> app\models\ruta_salsera_data.py:1111:  'coordinates': None,
+  app\models\ruta_salsera_data.py:1112:  'description': 'Salsa bar con referencias a salsa romántica.',
+  app\models\ruta_salsera_data.py:1113:  'music_style': 'Salsa romántica',
+  app\models\ruta_salsera_data.py:1140:  'whatsapp_url': None,
+  app\models\ruta_salsera_data.py:1141:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Cl.+53+%2347-11%2C+Bello', 'tripadvisor': None},
+> app\models\ruta_salsera_data.py:1142:  'coordinates': None,
+  app\models\ruta_salsera_data.py:1143:  'description': 'Salsa bar de Bello.',
+  app\models\ruta_salsera_data.py:1144:  'music_style': 'Salsa',
+  app\models\ruta_salsera_data.py:1171:  'whatsapp_url': None,
+  app\models\ruta_salsera_data.py:1172:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Cl.+35+Sur+%2341-04%2C+Envigado', 'tripadvisor': None},
+> app\models\ruta_salsera_data.py:1173:  'coordinates': None,
+  app\models\ruta_salsera_data.py:1174:  'description': 'Espacio de salsa y música para bailar.',
+  app\models\ruta_salsera_data.py:1175:  'music_style': 'Salsa',
+  app\models\ruta_salsera_data.py:1202:  'whatsapp_url': None,
+  app\models\ruta_salsera_data.py:1203:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Cl.+39+Sur+%2343-20%2C+Envigado', 'tripadvisor': None},
+> app\models\ruta_salsera_data.py:1204:  'coordinates': None,
+  app\models\ruta_salsera_data.py:1205:  'description': 'Bar de música latina. La especialización salsera queda con confianza media.',
+  app\models\ruta_salsera_data.py:1206:  'music_style': 'Salsa / música latina',
+  app\models\ruta_salsera_data.py:1234:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Cra.+49+%23134+Sur-104+a+134+Sur-2%2C+Caldas',
+  app\models\ruta_salsera_data.py:1235:                     'tripadvisor': None},
+> app\models\ruta_salsera_data.py:1236:  'coordinates': None,
+  app\models\ruta_salsera_data.py:1237:  'description': 'Salsa bar registrado en Caldas.',
+  app\models\ruta_salsera_data.py:1238:  'music_style': 'Salsa',
+  app\models\ruta_salsera_data.py:1265:  'whatsapp_url': None,
+  app\models\ruta_salsera_data.py:1266:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Cl.+21a+%2355e-23%2C+Rionegro', 'tripadvisor': None},
+> app\models\ruta_salsera_data.py:1267:  'coordinates': None,
+  app\models\ruta_salsera_data.py:1268:  'description': 'Salsa bar con referencias de presentaciones en vivo.',
+  app\models\ruta_salsera_data.py:1269:  'music_style': 'Salsa',
+  app\models\ruta_salsera_data.py:1297:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=CL+52+%2349-53%2C+Itag%C3%BC%C3%AD',
+  app\models\ruta_salsera_data.py:1298:                     'tripadvisor': None},
+> app\models\ruta_salsera_data.py:1299:  'coordinates': None,
+  app\models\ruta_salsera_data.py:1300:  'description': 'Establecimiento identificado como activo en registro sanitario oficial de 2025. La vigencia operacional de 2026 queda '
+  app\models\ruta_salsera_data.py:1301:                 'pendiente de nueva verificación.',
+  app\models\ruta_salsera_data.py:1330:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Av.+33+%2374e-137%2C+Medell%C3%ADn',
+  app\models\ruta_salsera_data.py:1331:                     'tripadvisor': None},
+> app\models\ruta_salsera_data.py:1332:  'coordinates': None,
+  app\models\ruta_salsera_data.py:1333:  'description': 'Salsa bar identificado en ficha de negocio.',
+  app\models\ruta_salsera_data.py:1334:  'music_style': 'Salsa',
+  app\models\ruta_salsera_data.py:1362:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Blvr.+Libertadores+de+Am%C3%A9rica+%2345E-141%2C+Medell%C3%ADn',
+  app\models\ruta_salsera_data.py:1363:                     'tripadvisor': None},
+> app\models\ruta_salsera_data.py:1364:  'coordinates': None,
+  app\models\ruta_salsera_data.py:1365:  'description': 'Bar/discoteca de Laureles. El repertorio específicamente salsero queda pendiente de verificación.',
+  app\models\ruta_salsera_data.py:1366:  'music_style': 'Salsa / tropical',
+  app\models\ruta_salsera_data.py:1394:  'external_links': {'google_maps': 'https://www.google.com/maps/search/?api=1&query=Cra.+45+%2369-26%2C+Medell%C3%ADn',
+  app\models\ruta_salsera_data.py:1395:                     'tripadvisor': None},
+> app\models\ruta_salsera_data.py:1396:  'coordinates': None,
+  app\models\ruta_salsera_data.py:1397:  'description': 'Salsa bar ubicado en Manrique.',
+  app\models\ruta_salsera_data.py:1398:  'music_style': 'Salsa',
+  app\models\ruta_salsera_data.py:1423:               'source': 'TripAdvisor',
+  app\models\ruta_salsera_data.py:1424:               'url': None},
+> app\models\ruta_salsera_data.py:1425: 'son-havana-laureles': {'rating': None,
+  app\models\ruta_salsera_data.py:1426:                         'review_count': None,
+  app\models\ruta_salsera_data.py:1427:                         'ranking': None,
+  app\models\ruta_salsera_data.py:1882:        },
+  app\models\ruta_salsera_data.py:1883:        "timeline": RUTA_TIMELINE,
+> app\models\ruta_salsera_data.py:1884:        "venues": RUTA_LUGARES,
+  app\models\ruta_salsera_data.py:1885:        "orchestras": RUTA_ORQUESTAS,
+  app\models\ruta_salsera_data.py:1886:        "radio": RUTA_RADIO,
+  app\routes\content.py:112:
+  app\routes\content.py:113:
+> app\routes\content.py:114:@content_bp.route('/api/ruta-salsera', methods=['GET'])
+  app\routes\content.py:115:def get_ruta_salsera():
+  app\routes\content.py:116:    return jsonify(get_ruta_salsera_data())
+  app\routes\main.py:84:
+  app\routes\main.py:85:
+> app\routes\main.py:86:@main_bp.route('/ruta-salsera')
+  app\routes\main.py:87:def ruta_salsera():
+  app\routes\main.py:88:    return render_template('ruta_salsera.html', active_page='ruta_salsera')
+  app\static\js\content.js:522:        const lugares = await res.json();
+  app\static\js\content.js:523:
+> app\static\js\content.js:524:        const mapa = L.map('mapa-lugares').setView([15, -70], 3);
+  app\static\js\content.js:525:        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  app\static\js\content.js:526:            attribution: '&copy; OpenStreetMap contributors',
+  app\static\js\content.js:529:
+  app\static\js\content.js:530:        lugares.forEach(lugar => {
+> app\static\js\content.js:531:            L.marker([lugar.lat, lugar.lng]).addTo(mapa)
+  app\static\js\content.js:532:                .bindPopup(`<strong>${lugar.nombre}</strong><br><span style="font-size:0.85em">${lugar.descripcion}</span>`);
+  app\static\js\content.js:533:        });
+  app\static\js\content.js:584:        const res = await fetch('/api/medellin');
+  app\static\js\content.js:585:        const data = await res.json();
+> app\static\js\content.js:586:        const bar = (data.bares || []).find(b => b.slug === 'son-havana-laureles');
+  app\static\js\content.js:587:
+  app\static\js\content.js:588:        if (bar) {
+  app\static\js\content.js:723:
+  app\static\js\content.js:724:        if (mapaDiv && typeof L !== 'undefined') {
+> app\static\js\content.js:725:            const mapaMed = L.map('mapa-medellin').setView([6.2477, -75.5850], 13);
+  app\static\js\content.js:726:            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  app\static\js\content.js:727:                attribution: '&copy; OpenStreetMap contributors',
+  app\static\js\content.js:729:            }).addTo(mapaMed);
+  app\static\js\content.js:730:            data.bares.forEach(b => {
+> app\static\js\content.js:731:                L.marker([b.lat, b.lng]).addTo(mapaMed)
+  app\static\js\content.js:732:                    .bindPopup(`<strong>${b.nombre}</strong><br><span style="font-size:0.85em">${b.direccion}</span>`);
+  app\static\js\content.js:733:            });
+  app\static\js\ruta_salsera.js:1:// app/static/js/ruta_salsera.js
+  app\static\js\ruta_salsera.js:2:// La Ruta Salsera de Medellín — Professional Product Module
+> app\static\js\ruta_salsera.js:3:// Fetches /api/ruta-salsera and renders: timeline, venues, map,
+  app\static\js\ruta_salsera.js:4:// orchestras, radio, labels, events, curiosities, sources.
+  app\static\js\ruta_salsera.js:5:// Adds: category filtering, smooth scroll, enhanced map popups.
+  app\static\js\ruta_salsera.js:8:    "use strict";
+  app\static\js\ruta_salsera.js:9:
+> app\static\js\ruta_salsera.js:10:    const container = document.getElementById("ruta-salsera-section");
+  app\static\js\ruta_salsera.js:11:    if (!container) return;
+  app\static\js\ruta_salsera.js:12:
+> app\static\js\ruta_salsera.js:13:    const API = "/api/ruta-salsera";
+  app\static\js\ruta_salsera.js:14:
+  app\static\js\ruta_salsera.js:15:    // ── helpers ──────────────────────────────────────────────────
+  app\static\js\ruta_salsera.js:128:    const safeUrl = u => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "");
+  app\static\js\ruta_salsera.js:129:    const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+> app\static\js\ruta_salsera.js:130:    const hasCoords = v => !!(v.coordinates && typeof v.coordinates.lat === "number" && typeof v.coordinates.lng === "number");
+  app\static\js\ruta_salsera.js:131:
+  app\static\js\ruta_salsera.js:132:    const TYPE_INFO = {
+  app\static\js\ruta_salsera.js:141:        color: "#ffc107",
+  app\static\js\ruta_salsera.js:142:    };
+> app\static\js\ruta_salsera.js:143:    const routeUrl = v => "https://www.google.com/maps/dir/?api=1&destination=" + v.coordinates.lat + "," + v.coordinates.lng;
+  app\static\js\ruta_salsera.js:144:
+  app\static\js\ruta_salsera.js:145:    const venueState = { type: "", q: "" };
+  app\static\js\ruta_salsera.js:258:            if (core.length) set = core;
+  app\static\js\ruta_salsera.js:259:        }
+> app\static\js\ruta_salsera.js:260:        const pts = set.map(v => [v.coordinates.lat, v.coordinates.lng]);
+  app\static\js\ruta_salsera.js:261:        rsMap.invalidateSize();
+  app\static\js\ruta_salsera.js:262:        if (!pts.length) return;
+  app\static\js\ruta_salsera.js:342:
+  app\static\js\ruta_salsera.js:343:    function initVenueMap(venues) {
+> app\static\js\ruta_salsera.js:344:        const mapEl = document.getElementById("mapa-ruta-salsera");
+  app\static\js\ruta_salsera.js:345:        if (typeof L === "undefined" || !mapEl) return;
+  app\static\js\ruta_salsera.js:346:
+  app\static\js\ruta_salsera.js:377:
+  app\static\js\ruta_salsera.js:378:        rsLayer = L.layerGroup().addTo(rsMap);
+> app\static\js\ruta_salsera.js:379:        rsMap.setView([6.2477, -75.5910], 14);
+  app\static\js\ruta_salsera.js:380:
+  app\static\js\ruta_salsera.js:381:        venues.forEach(v => {
+> app\static\js\ruta_salsera.js:382:            if (!v.coordinates) return;
+  app\static\js\ruta_salsera.js:383:            if (!hasCoords(v)) return;
+  app\static\js\ruta_salsera.js:384:            const info = typeInfo(v);
+  app\static\js\ruta_salsera.js:388:                iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -12],
+  app\static\js\ruta_salsera.js:389:            });
+> app\static\js\ruta_salsera.js:390:            const m = L.marker([v.coordinates.lat, v.coordinates.lng], { icon, riseOnHover: true });
+  app\static\js\ruta_salsera.js:391:            m.bindPopup(venuePopup(v), { maxWidth: 300, minWidth: 200 });
+  app\static\js\ruta_salsera.js:392:            m.bindTooltip(v.name, { direction: "top", offset: [0, -10], className: "rs-tip" });
+  app\static\js\ruta_salsera.js:402:        let routePolyline = null;
+  app\static\js\ruta_salsera.js:403:        if (routeVenues.length >= 2) {
+> app\static\js\ruta_salsera.js:404:            routePolyline = L.polyline(routeVenues.map(v => [v.coordinates.lat, v.coordinates.lng]), {
+  app\static\js\ruta_salsera.js:405:                color: "#ffc107",
+  app\static\js\ruta_salsera.js:406:                weight: 3,
+  app\static\js\ruta_salsera.js:702:            (data.venues || []).forEach(v => {
+  app\static\js\ruta_salsera.js:703:                const c = extra[v.id];
+> app\static\js\ruta_salsera.js:704:                if (!v.coordinates && c && typeof c.lat === "number" && typeof c.lng === "number") {
+> app\static\js\ruta_salsera.js:705:                    v.coordinates = { lat: c.lat, lng: c.lng };
+  app\static\js\ruta_salsera.js:706:                    v.coords_approx = !/^Google/.test(String(c.source || ""));
+  app\static\js\ruta_salsera.js:707:                }
+  app\templates\ruta_salsera.html:10:
+  app\templates\ruta_salsera.html:11:{% block content %}
+> app\templates\ruta_salsera.html:12:<section id="ruta-salsera-section">
+  app\templates\ruta_salsera.html:13:    <a href="#rs-map-section" class="rs-skip-link">Saltar al mapa</a>
+  app\templates\ruta_salsera.html:14:
+  app\templates\ruta_salsera.html:67:        </div>
+  app\templates\ruta_salsera.html:68:        <div class="rs-map-wrap">
+> app\templates\ruta_salsera.html:69:            <div id="mapa-ruta-salsera" class="rs-map" role="img" aria-label="Mapa interactivo de la Ruta Salsera de Medellín"></div>
+  app\templates\ruta_salsera.html:70:            <div id="rs-map-status" class="rs-status" role="status">Cargando lugares...</div>
+  app\templates\ruta_salsera.html:71:        </div>
+
