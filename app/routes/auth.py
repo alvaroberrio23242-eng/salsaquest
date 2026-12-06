@@ -1,9 +1,11 @@
 # app/routes/auth.py
 
-from functools import wraps
 import re
-from flask import Blueprint, request, jsonify, render_template, redirect, url_for
-from flask_login import login_user, logout_user, login_required, current_user
+from functools import wraps
+
+from flask import Blueprint, jsonify, redirect, render_template, request, url_for
+from flask_login import current_user, login_required, login_user, logout_user
+
 from app import db
 from app.models.user import User
 from app.models.visit_counter import VisitCounter
@@ -147,7 +149,7 @@ def _validar_payload_leaderboard(data):
     puntaje = data.get('puntaje', 0)
     if isinstance(puntaje, bool) or not isinstance(puntaje, int) \
             or not 0 <= puntaje <= _PUNTAJE_MAX:
-        return None, 'Puntaje inválido (entero entre 0 y %d).' % _PUNTAJE_MAX
+        return None, f'Puntaje inválido (entero entre 0 y {_PUNTAJE_MAX}).'
 
     acepta = data.get('acepta_promociones', True)
     if not isinstance(acepta, bool):
