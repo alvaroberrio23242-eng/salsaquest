@@ -8,7 +8,7 @@
 |---|---|
 | SECRET_KEY | Configurada |
 | DATABASE_URL | Configurada |
-| ANTHROPIC_API_KEY | Configurada (no usada) |
+| ANTHROPIC_API_KEY (ELIMINADA) | Configurada (no usada) |
 
 ## Comando inicio
 
