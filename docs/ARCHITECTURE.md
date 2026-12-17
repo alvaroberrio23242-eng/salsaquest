@@ -13,7 +13,7 @@ ruta-salsera/
       main.py           98 lineas
       timeline.py      108 lineas
     services/
-      ia_service.py     32 lineas - STUB offline
+      datos_curiosos.py     32 lineas - STUB offline
     errors/            NUEVO - handlers
     schemas/           NUEVO - validacion
     health/            NUEVO - health check
@@ -38,12 +38,12 @@ ruta-salsera/
 
 ## Servicio IA actual
 
-ia_service.py -> generar_dato_curioso() -> random.choice(DATOS_POR_NODO)
+datos_curiosos.py -> generar_dato_curioso() -> random.choice(DATOS_POR_NODO)
 
 NO llama a Anthropic. Sin consumidores. Stub offline.
 
 ## Deuda tecnica
 
-1. ia_service.py es stub (decidir: activar o archivar)
+1. datos_curiosos.py es stub (decidir: activar o archivar)
 2. Sin Flask-Migrate
 3. Sin tests de IA (no aplica)

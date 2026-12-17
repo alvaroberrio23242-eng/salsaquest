@@ -60,7 +60,7 @@ salsaquest/
     │   ├── timeline.py           # API de la línea de tiempo
     │   └── content.py            # API de eventos, récords, artistas, timba, visitas
     ├── services/
-    │   └── ia_service.py         # Servicio de IA (en desarrollo)
+    │   └── datos_curiosos.py         # Servicio de IA (en desarrollo)
     ├── static/
     │   ├── css/style.css         # Estilos (tema neón + glassmorphism)
     │   ├── js/                   # timeline.js, trivia.js, video-bg.js, content.js

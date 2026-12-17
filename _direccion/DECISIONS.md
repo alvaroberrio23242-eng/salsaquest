@@ -22,10 +22,10 @@
 
 ---
 
-## DEC-002 - ia_service.py se mantiene como stub offline
+## DEC-002 - datos_curiosos.py se mantiene como stub offline
 
 - **Fecha:** 2026-12-04
-- **Decision:** NO activar integracion Anthropic en esta fase. El archivo `app/services/ia_service.py` es un stub funcional que devuelve datos hardcodeados de salsa.
+- **Decision:** NO activar integracion Anthropic en esta fase. El archivo `app/services/datos_curiosos.py` es un stub funcional que devuelve datos hardcodeados de salsa.
 - **Contexto:** Diagnostico confirmo que no hay `import anthropic`, no hay cliente, no hay consumidores.
 - **Alternativas:** (a) Activar IA con controles P0. (b) Archivar stub. (c) Mantener como esta.
 - **Consecuencias:** Riesgo de consumo = 0. Se difiere la integracion IA a Fase 4.
