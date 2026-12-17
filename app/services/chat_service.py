@@ -242,7 +242,7 @@ def _responder_datos(pregunta, post=httpx.post):
     if not docs:
         return {
             "respuesta": "No encontré eso en la información de Ruta Salsera. "
-            "Prueba con algo como: 'Son Havana', 'bares en Laureles' o 'Feria de las Flores'.",
+            "Prueba con algo como: 'bares en Laureles' o 'Feria de las Flores'.",
             "fuentes": [],
             "modo": "sin_resultados",
         }
@@ -288,7 +288,6 @@ SALUDOS = frozenset(
 )
 RESPUESTA_SALUDO = (
     "¡Hola! Soy la guía de Ruta Salsera. Puedes preguntarme, por ejemplo:\n"
-    "- Son Havana\n"
     "- bares de salsa en Laureles\n"
     "- Feria de las Flores"
 )

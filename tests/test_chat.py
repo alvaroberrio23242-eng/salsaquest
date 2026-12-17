@@ -179,7 +179,7 @@ def test_saludo_responde_sin_buscar_ni_llamar_a_gemini(monkeypatch, texto):
     r = cs.responder(texto, post=falso)
     assert r["modo"] == "saludo"
     assert r["fuentes"] == []
-    assert "Son Havana" in r["respuesta"]
+    assert "Laureles" in r["respuesta"]
 
 
 def test_saludo_con_pregunta_real_sigue_buscando():
@@ -191,7 +191,7 @@ def test_saludo_con_pregunta_real_sigue_buscando():
 def test_sin_resultados_sugiere_ejemplos():
     r = cs.responder("xyzqw")
     assert r["modo"] == "sin_resultados"
-    assert "Son Havana" in r["respuesta"]
+    assert "Laureles" in r["respuesta"]
 
 
 def test_endpoint_saludo(client):
