@@ -73,6 +73,7 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/ruta-salsera-v2.css') }}?v=20261204">
     {% block extra_css %}{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}?v=20261215">
 </head>
 <body>
 
@@ -290,5 +291,6 @@
     {% block extra_scripts %}{% endblock %}
 
     {% block extra_js %}{% endblock %}
+<script src="{{ url_for('static', filename='js/chat.js') }}?v=20261215" defer></script>
 </body>
 </html>

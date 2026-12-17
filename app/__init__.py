@@ -61,6 +61,8 @@ def crear_app():
     app.register_blueprint(auth_bp)
     app.register_blueprint(timeline_bp)
     app.register_blueprint(content_bp)
+    from app.routes.chat import chat_bp
+    app.register_blueprint(chat_bp)
 
     # Crear tablas en la base de datos si no existen al arrancar
     with app.app_context():
