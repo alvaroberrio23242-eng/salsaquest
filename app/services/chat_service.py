@@ -235,14 +235,14 @@ def _gemini(clave, modelo, pregunta, ctx, post=httpx.post):
         return texto
 
 
-def responder(pregunta, post=httpx.post):
+def _responder_datos(pregunta, post=httpx.post):
     clave = os.environ.get("GEMINI_API_KEY")
     modelo = os.environ.get("GEMINI_MODEL") or MODELO_DEFECTO
     docs = buscar(pregunta)
     if not docs:
         return {
             "respuesta": "No encontré eso en la información de Ruta Salsera. "
-            "Prueba con otro lugar, bar o evento.",
+            "Prueba con algo como: 'Son Havana', 'bares en Laureles' o 'Feria de las Flores'.",
             "fuentes": [],
             "modo": "sin_resultados",
         }
@@ -254,3 +254,52 @@ def responder(pregunta, post=httpx.post):
         except (httpx.HTTPError, ValueError, KeyError, IndexError):
             pass
     return {"respuesta": respuesta_lista(docs), "fuentes": fuentes, "modo": "lista"}
+
+
+SALUDOS = frozenset(
+    {
+        "hola",
+        "holi",
+        "ola",
+        "buenas",
+        "buenos",
+        "dias",
+        "tardes",
+        "noches",
+        "hey",
+        "hi",
+        "hello",
+        "saludos",
+        "gracias",
+        "muchas",
+        "ayuda",
+        "ayudame",
+        "quien",
+        "eres",
+        "que",
+        "haces",
+        "puedes",
+        "hacer",
+        "como",
+        "estas",
+        "tal",
+        "tu",
+    }
+)
+RESPUESTA_SALUDO = (
+    "¡Hola! Soy la guía de Ruta Salsera. Puedes preguntarme, por ejemplo:\n"
+    "- Son Havana\n"
+    "- bares de salsa en Laureles\n"
+    "- Feria de las Flores"
+)
+
+
+def es_saludo(texto):
+    tokens = re.findall(r"[a-z0-9]+", normalizar(texto))
+    return bool(tokens) and all(t in SALUDOS for t in tokens)
+
+
+def responder(pregunta, post=httpx.post):
+    if es_saludo(pregunta):
+        return {"respuesta": RESPUESTA_SALUDO, "fuentes": [], "modo": "saludo"}
+    return _responder_datos(pregunta, post=post)

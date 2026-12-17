@@ -165,3 +165,36 @@ def test_endpoint_limita_peticiones(client):
     for _ in range(cs.LIMITE_IP_MIN):
         assert client.post("/api/chat", json={"mensaje": "salsa"}).status_code == 200
     assert client.post("/api/chat", json={"mensaje": "salsa"}).status_code == 429
+
+
+@pytest.mark.parametrize(
+    "texto", ["hola", "Hola!", "buenas tardes", "gracias", "ayuda", "¿Quién eres?"]
+)
+def test_saludo_responde_sin_buscar_ni_llamar_a_gemini(monkeypatch, texto):
+    monkeypatch.setenv("GEMINI_API_KEY", "clave-falsa-test")
+
+    def falso(url, json=None, headers=None, timeout=None):
+        raise AssertionError("no debe llamar a Gemini en un saludo")
+
+    r = cs.responder(texto, post=falso)
+    assert r["modo"] == "saludo"
+    assert r["fuentes"] == []
+    assert "Son Havana" in r["respuesta"]
+
+
+def test_saludo_con_pregunta_real_sigue_buscando():
+    r = cs.responder("hola, donde queda Son Havana")
+    assert r["modo"] == "lista"
+    assert r["fuentes"]
+
+
+def test_sin_resultados_sugiere_ejemplos():
+    r = cs.responder("xyzqw")
+    assert r["modo"] == "sin_resultados"
+    assert "Son Havana" in r["respuesta"]
+
+
+def test_endpoint_saludo(client):
+    r = client.post("/api/chat", json={"mensaje": "hola"})
+    assert r.status_code == 200
+    assert r.get_json()["modo"] == "saludo"
