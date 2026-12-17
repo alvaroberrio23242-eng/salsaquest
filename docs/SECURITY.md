@@ -16,8 +16,8 @@
 
 | Archivo | Estado | Accion |
 |---|---|---|
-| `.env` | Contiene ANTHROPIC_API_KEY | Verificar que esta en `.gitignore` |
-| `.env.example` | NO documenta ANTHROPIC_API_KEY | **AGREGAR** |
+| `.env` | Contiene ANTHROPIC_API_KEY (ELIMINADA) | Verificar que esta en `.gitignore` |
+| `.env.example` | NO documenta ANTHROPIC_API_KEY (ELIMINADA) | **AGREGAR** |
 | Codigo Python | Sin secretos hardcodeados | OK |
 
 ### Integracion Anthropic
@@ -33,12 +33,12 @@
 ### Antes de activar
 - [ ] Verificar que `.env` esta en `.gitignore`
 - [ ] Confirmar que `.env` NO esta en `git ls-files`
-- [ ] Agregar `ANTHROPIC_API_KEY` a `.env.example` con valor placeholder
+- [ ] Agregar `ANTHROPIC_API_KEY (ELIMINADA)` a `.env.example` con valor placeholder
 - [ ] Documentar proceso de rotacion de credenciales
 
 ### Al activar
-- [ ] Importar `anthropic` solo en `ia_service.py`
-- [ ] Instanciar cliente leyendo de `os.environ['ANTHROPIC_API_KEY']`
+- [ ] Importar `anthropic` solo en `datos_curiosos.py`
+- [ ] Instanciar cliente leyendo de `os.environ['ANTHROPIC_API_KEY (ELIMINADA)']`
 - [ ] Configurar `timeout` (conexion y lectura)
 - [ ] Configurar `max_tokens` por operacion
 - [ ] Nunca exponer API key en respuestas HTTP

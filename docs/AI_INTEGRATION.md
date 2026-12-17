@@ -2,10 +2,10 @@
 
 ## Estado (2026-12-04): DIFERIDA
 
-- ia_service.py: stub offline
+- datos_curiosos.py: stub offline
 - Consumidores: 0
 - anthropic en requirements pero NO importado en codigo
-- .env tiene ANTHROPIC_API_KEY sin uso
+- .env tiene ANTHROPIC_API_KEY (ELIMINADA) sin uso
 
 ## Decision (DEC-002)
 

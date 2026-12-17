@@ -1,9 +1,6 @@
 import random
 
 # Datos curiosos por ID de nodo de la linea de tiempo.
-# NOTA: esta funcion todavia no esta conectada a ninguna ruta/endpoint
-# -- es el servicio "de respaldo local" pensado para cuando se integre
-# la llamada real a la API de Anthropic (con try/except alrededor).
 DATOS_POR_NODO = {
     1: [
         "La salsa nació en Nueva York en la década de 1960 gracias a la mezcla de ritmos caribeños con el jazz estadounidense.",
@@ -23,7 +20,7 @@ DATOS_POR_NODO = {
 def generar_dato_curioso(nodo_id, titulo_nodo="", descripcion_nodo=""):
     """
     Devuelve un dato curioso local basado en el ID del nodo actual.
-    (Version offline / sin costo -- no depende de la API de Anthropic).
+    (Datos locales, sin dependencias externas).
     """
     if nodo_id in DATOS_POR_NODO:
         return random.choice(DATOS_POR_NODO[nodo_id])
