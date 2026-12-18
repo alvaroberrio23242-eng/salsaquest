@@ -198,3 +198,77 @@ def test_endpoint_saludo(client):
     r = client.post("/api/chat", json={"mensaje": "hola"})
     assert r.status_code == 200
     assert r.get_json()["modo"] == "saludo"
+
+
+def test_limpiar_excluye_contradicted():
+    reg = {"name": "X", "evidence_status": "CONTRADICTED"}
+    assert cs.limpiar_registro(reg) is cs.EXCLUIDO
+    assert (
+        cs.limpiar_registro({"name": "Y", "evidence_status": "DO_NOT_USE"})
+        is cs.EXCLUIDO
+    )
+
+
+def test_limpiar_descarta_anidados_excluidos():
+    lista = [
+        {"name": "ok", "evidence_status": "VERIFIED_PRIMARY"},
+        {"name": "malo", "evidence_status": "CONTRADICTED"},
+    ]
+    r = cs.limpiar_registro({"name": "grupo", "items": lista})
+    assert [i["name"] for i in r["items"]] == ["ok"]
+
+
+def test_limpiar_atribuido_agrega_nota_y_quita_claves_internas():
+    reg = {
+        "name": "A",
+        "evidence_status": "ATTRIBUTED",
+        "source_ids": ["x"],
+        "attribution": "Segun Z.",
+    }
+    r = cs.limpiar_registro(reg)
+    assert r["nota_evidencia"] == cs.NOTA_EVIDENCIA
+    assert "evidence_status" not in r
+    assert "source_ids" not in r
+    assert r["attribution"] == "Segun Z."
+
+
+def test_limpiar_verificado_no_agrega_nota():
+    r = cs.limpiar_registro({"name": "V", "evidence_status": "VERIFIED_PRIMARY"})
+    assert "nota_evidencia" not in r
+    assert r == {"name": "V"}
+
+
+def test_nombres_excluidos_con_modulo_falso():
+    from types import SimpleNamespace
+
+    mod = SimpleNamespace(
+        RUTA_LUGARES=[
+            {"name": "El Eslabón Prendido", "evidence_status": "CONTRADICTED"},
+            {"name": "Son Havana", "evidence_status": "VERIFIED_PRIMARY"},
+        ]
+    )
+    assert cs.nombres_excluidos(mod) == {"el eslabon prendido"}
+
+
+def test_indice_filtra_registros_excluidos(monkeypatch):
+    monkeypatch.setattr(cs, "nombres_excluidos", lambda: {"el eslabon prendido"})
+    fuentes = (("bar", [{"nombre": "El Eslabón Prendido"}, {"nombre": "Otro bar"}]),)
+    nombres = [cs.nombre_de(d["reg"]) for d in cs.construir_indice(fuentes)]
+    assert nombres == ["Otro bar"]
+
+
+def test_indice_incluye_datos_auditados():
+    tipos = {d["tipo"] for d in cs.obtener_indice()}
+    assert {"orquesta", "linea_tiempo", "ruta_lugar"} <= tipos
+
+
+def test_buscar_fruko_encuentra_orquesta_auditada():
+    docs = cs.buscar("Fruko y sus Tesos")
+    assert any(d["tipo"] == "orquesta" for d in docs)
+
+
+def test_nombre_y_descripcion_con_claves_alternativas():
+    assert cs.nombre_de({"name": "A"}) == "A"
+    assert cs.nombre_de({"title": "B"}) == "B"
+    assert cs.descripcion_de({"text": "hola"}) == "hola"
+    assert cs.descripcion_de({"description": "d"}) == "d"
