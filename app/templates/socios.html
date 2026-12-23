@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<title>Mi zona | SalsaQuest</title></head>
+<body class="container py-4" style="max-width:760px">
+<h1 class="h4 text-warning">Hola, {{ current_user.nombre_jugador or current_user.username }}</h1>
+<div class="row g-3 my-2">
+{% for titulo in ['Eventos', 'Merch', 'Venta de instrumentos', 'Camisas personalizadas'] %}
+<div class="col-12 col-sm-6"><button class="btn btn-outline-warning w-100 py-4 fw-bold" onclick="document.getElementById('aviso').textContent=this.firstChild.textContent.trim()+': muy pronto'">{{ titulo }}</button></div>
+{% endfor %}
+</div>
+<p id="aviso" class="text-center text-warning"></p>
+<a href="/" class="btn btn-outline-light btn-sm">Volver al sitio</a> <a href="/salir" class="btn btn-outline-danger btn-sm">Salir</a>
+<script src="/static/js/registro.js?v=4"></script>
+</body></html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<title>Actividad</title></head>
+<body class="container py-4">
+<a href="/admin" class="btn btn-outline-warning btn-sm">Usuarios</a> <a href="/" class="btn btn-outline-light btn-sm">Ver sitio</a> <a href="/salir" class="btn btn-outline-danger btn-sm">Salir</a>
+<h1 class="h4 text-warning mt-3">Personas ({{ personas|length }})</h1>
+<div class="table-responsive"><table class="table table-sm align-middle">
+<tr><th>Nombre</th><th>WhatsApp</th><th>Correo</th><th>Registro</th><th>Ultimo ingreso</th><th>Ingresos</th><th>Mas le intereso</th><th>Promos</th><th></th></tr>
+{% for u, veces, ultimo, gustos in personas %}
+<tr><td>{{ u.nombre_jugador or u.username }}</td><td>{{ u.whatsapp or '-' }}</td><td>{{ u.email or '-' }}</td>
+<td>{{ (u.fecha_registro - ajuste).strftime('%d/%m/%Y %H:%M') if u.fecha_registro else '-' }}</td>
+<td>{{ (ultimo - ajuste).strftime('%d/%m/%Y %H:%M') if ultimo else '-' }}</td><td>{{ veces }}</td>
+<td>{% for nombre, n in gustos %}{{ nombre }} ({{ n }}){% if not loop.last %}, {% endif %}{% endfor %}</td>
+<td>{{ 'Si' if u.acepta_promociones else 'No' }}</td>
+<td>{% if not u.is_admin %}<form method="POST" action="/admin/borrar/{{ u.id }}" onsubmit="return confirm('Borrar este usuario y sus datos?')"><input type="hidden" name="tk" value="{{ tk }}"><button class="btn btn-sm btn-outline-danger">Borrar</button></form>{% endif %}</td></tr>
+{% endfor %}</table></div>
+<h2 class="h5 text-warning mt-4">Donde mas dan clic</h2>
+<table class="table table-sm"><tr><th>Boton o enlace</th><th>Pagina</th><th>Clics</th></tr>
+{% for clave, n in top %}<tr><td>{{ clave[0] }}</td><td>{{ clave[1] }}</td><td>{{ n }}</td></tr>{% else %}<tr><td colspan="3">Aun no hay clics.</td></tr>{% endfor %}</table>
+<h2 class="h5 text-warning mt-4">Ultimos ingresos</h2>
+<table class="table table-sm"><tr><th>Persona</th><th>Fecha y hora</th></tr>
+{% for f in ingresos %}<tr><td>{{ nombres.get(f.user_id, '-') }}</td><td>{{ (f.fecha - ajuste).strftime('%d/%m/%Y %H:%M') }}</td></tr>{% endfor %}</table>
+</body></html>

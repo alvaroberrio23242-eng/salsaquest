@@ -148,9 +148,9 @@
                     <span class="text-secondary small d-none d-md-inline" id="contador-visitas">
                         <i class="fa-solid fa-eye me-1"></i> ...
                     </span>
-                    <button type="button" class="btn btn-warning fw-bold text-dark px-3 rounded-pill shadow" onclick="abrirModalRegistro()">
+                    {% if current_user.is_authenticated %}<span class="text-warning fw-bold me-2">Hola, {{ current_user.nombre_jugador or current_user.username }}</span>{% if current_user.is_admin %}<a class="btn btn-sm btn-outline-warning rounded-pill me-2" href="/admin">Usuarios</a><a class="btn btn-sm btn-outline-warning rounded-pill me-2" href="/admin/actividad">Actividad</a>{% endif %}<a class="btn btn-sm btn-outline-warning rounded-pill me-2" href="/socios">Mi zona</a><a class="btn btn-sm btn-outline-warning rounded-pill" href="/salir">Salir</a>{% else %}<button type="button" class="btn btn-warning fw-bold text-dark px-3 rounded-pill shadow" onclick="abrirModalRegistro()">
                         <i class="fa-solid fa-user-plus me-1"></i> Registrarse / Unirse
-                    </button>
+                    </button>{% endif %}
                 </div>
             </div>
         </div>
@@ -217,13 +217,14 @@
                         </div>
 
                         <div class="form-check mb-3">
-                            <input class="form-check-input" type="checkbox" id="lead-consentimiento" checked>
+                            <input class="form-check-input" type="checkbox" id="lead-consentimiento">
                             <label class="form-check-label text-secondary small" for="lead-consentimiento">
                                 Deseo recibir promociones e invitaciones exclusivas.
                             </label>
                         </div>
 
-                        <button type="submit" class="btn btn-warning w-100 fw-bold py-2 text-dark rounded-3">
+                        <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="lead-datos" required><label class="form-check-label text-secondary small" for="lead-datos">Autorizo guardar mis datos, ingresos y clics para el ranking y saber que puedo pedir que los borren. *</label></div>
+<button type="submit" class="btn btn-warning w-100 fw-bold py-2 text-dark rounded-3">
                             🔥 Completar Registro
                         </button>
                     </form>
@@ -291,6 +292,7 @@
     {% block extra_scripts %}{% endblock %}
 
     {% block extra_js %}{% endblock %}
+<script src="{{ url_for('static', filename='js/registro.js') }}?v=4"></script>
 <script src="{{ url_for('static', filename='js/chat.js') }}?v=20261215" defer></script>
 </body>
 </html>

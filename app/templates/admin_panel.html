@@ -52,7 +52,7 @@
                             {% else %}—{% endif %}
                         </td>
                         <td>{{ u.score }}</td>
-                        <td>{{ u.fecha_registro.strftime('%Y-%m-%d %H:%M') if u.fecha_registro else '—' }}</td>
+                        <td>{{ (u.fecha_registro - ajuste).strftime('%d/%m/%Y %H:%M') if u.fecha_registro else '—' }}</td>
                         <td>{% if u.is_admin %}<span class="badge bg-warning text-dark">Admin</span>{% endif %}</td>
                     </tr>
                     {% else %}
