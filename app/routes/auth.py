@@ -105,44 +105,6 @@ def _validar_payload_leaderboard(data):
     }, None
 
 
-@auth_bp.route('/api/leaderboard', methods=['POST'])
-def registrar_usuario_o_puntaje():
-    """Recibe los datos del modal de registro rápido / captura de WhatsApp."""
-    data = request.get_json(silent=True)
-    if data is None:
-        if request.get_data():
-            return jsonify({'error': 'Cuerpo JSON inválido.'}), 400
-        data = {}
-
-    campos, error = _validar_payload_leaderboard(data)
-    if error:
-        return jsonify({'error': error}), 400
-
-    try:
-        # 'username' es solo para cuentas con login tradicional
-        # (register/login). Un lead del modal de leaderboard NO debe
-        # setear username: como es unique=True, dos leads anonimos
-        # (sin email, con nombre_jugador por defecto "Salsero Anonimo")
-        # chocarian y el segundo se perderia con un error silencioso.
-        nuevo_usuario = User(
-            nombre_jugador=campos['nombre'],
-            whatsapp=campos['whatsapp'],
-            email=campos['email'] if campos['email'] else None,
-            score=campos['puntaje'],
-            acepta_promociones=campos['acepta']
-        )
-        db.session.add(nuevo_usuario)
-        db.session.commit()
-
-        return jsonify({
-            'mensaje': '¡Usuario registrado correctamente!'
-        }), 201
-
-    except Exception:
-        db.session.rollback()
-        return jsonify({'error': 'No se pudo completar. Intenta de nuevo.'}), 500
-
-
 _intentos = {}
 
 
