@@ -82,3 +82,8 @@ def socios():
     if not current_user.is_authenticated:
         return redirect('/entrar')
     return render_template('socios.html')
+
+
+@auth_bp.route('/privacidad')
+def privacidad():
+    return render_template('privacidad.html')
