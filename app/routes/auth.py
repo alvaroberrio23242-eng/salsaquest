@@ -18,66 +18,6 @@ auth_bp = Blueprint('auth_bp', __name__)
 # 1. AUTENTICACIÓN TRADICIONAL (Login/Register)
 # ==========================================
 
-@auth_bp.route('/auth/register', methods=['POST'])
-def register():
-    data = request.get_json() or request.form
-
-    username = data.get('username')
-    email = data.get('email')
-    password = data.get('password')
-
-    if not username or not email or not password:
-        return jsonify({'success': False, 'message': 'Faltan datos requeridos.'}), 400
-
-    # Verificar existencia previa
-    if User.query.filter_by(username=username).first():
-        return jsonify({'success': False, 'message': 'El nombre de usuario ya está registrado.'}), 400
-
-    if User.query.filter_by(email=email).first():
-        return jsonify({'success': False, 'message': 'El correo electrónico ya está registrado.'}), 400
-
-    # Crear usuario completo
-    nuevo_usuario = User(
-        username=username,
-        nombre_jugador=username,
-        email=email
-    )
-    nuevo_usuario.set_password(password)
-
-    db.session.add(nuevo_usuario)
-    db.session.commit()
-
-    login_user(nuevo_usuario)
-
-    return jsonify({
-        'success': True,
-        'message': f'¡Bienvenido a SalsaQuest, {username}!',
-        'user': {'username': username, 'score': nuevo_usuario.score}
-    }), 201
-
-
-@auth_bp.route('/auth/login', methods=['POST'])
-def login():
-    data = request.get_json() or request.form
-
-    username = data.get('username')
-    password = data.get('password')
-    recordarme = bool(data.get('remember', False))
-
-    user = User.query.filter_by(username=username).first()
-
-    if not user or not user.check_password(password):
-        return jsonify({'success': False, 'message': 'Usuario o contraseña incorrectos.'}), 401
-
-    login_user(user, remember=recordarme)
-
-    return jsonify({
-        'success': True,
-        'message': f'¡Hola de nuevo, {user.username}!',
-        'user': {'username': user.username, 'score': user.score}
-    }), 200
-
-
 @auth_bp.route('/auth/logout', methods=['POST', 'GET'])
 @login_required
 def logout():
