@@ -74,6 +74,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/ruta-salsera-v2.css') }}?v=20261204">
     {% block extra_css %}{% endblock %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}?v=20261215">
+<style>.navbar-glass,.site-footer,.footer-glass{background:transparent!important;box-shadow:none!important;backdrop-filter:blur(6px)}.navbar-collapse.show{background:rgba(10,14,30,.92)}</style>
 </head>
 <body>
 
@@ -91,9 +92,7 @@
     <!-- NAVBAR NAVEGACIÓN -->
     <nav class="navbar navbar-expand-lg navbar-dark navbar-glass sticky-top border-bottom border-warning px-3 px-md-5">
         <div class="container-fluid">
-            <a class="navbar-brand fw-bold text-warning fs-3" href="{{ url_for('main.index') }}">
-                SalsaQuest
-            </a>
+            
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -164,7 +163,7 @@
     <footer class="footer-glass site-footer" id="contacto">
     <div class="sf-inner">
         <div class="sf-brand">
-            <span class="sf-logo">Salsa<span>Quest</span></span>
+            
             <p>Aqu&iacute; la salsa importa</p>
         </div>
         <div class="sf-contact">
