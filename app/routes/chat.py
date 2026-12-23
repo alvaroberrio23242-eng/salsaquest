@@ -20,6 +20,6 @@ def chat():
     mensaje = mensaje.strip()
     if len(mensaje) > chat_service.MAX_PREGUNTA:
         return _error(f"Máximo {chat_service.MAX_PREGUNTA} caracteres.", 400)
-    if not chat_service.permitir(request.remote_addr or "anon"):
+    if not chat_service.permitir(request.headers.get("CF-Connecting-IP", request.remote_addr or "anon")):
         return _error("Demasiadas preguntas. Intenta en un momento.", 429)
     return jsonify({"success": True, **chat_service.responder(mensaje)})

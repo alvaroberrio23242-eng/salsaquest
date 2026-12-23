@@ -1,0 +1,89 @@
+import secrets
+from collections import Counter
+from datetime import timedelta
+
+from flask import abort, redirect, render_template, request, session
+from flask_login import current_user, user_logged_in
+
+from app import db
+from app.models.actividad import Actividad
+from app.models.user import User
+from app.routes.auth import _demasiados_clics, admin_required, auth_bp
+
+
+def _tabla():
+    Actividad.__table__.create(db.engine, checkfirst=True)
+
+
+def _guardar(**datos):
+    try:
+        _tabla()
+        db.session.add(Actividad(**datos))
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+
+
+def _al_entrar(sender, user, **extra):
+    _guardar(user_id=user.id, tipo='ingreso')
+
+
+user_logged_in.connect(_al_entrar)
+
+
+@auth_bp.route('/api/clic', methods=['POST'])
+def registrar_clic():
+    data = request.get_json(silent=True)
+    admin = current_user.is_authenticated and current_user.is_admin
+    if isinstance(data, dict) and not admin and not _demasiados_clics():
+        detalle = str(data.get('detalle') or '').strip()[:80]
+        if detalle:
+            _guardar(user_id=current_user.id if current_user.is_authenticated else None,
+                     tipo='clic', detalle=detalle, pagina=str(data.get('pagina') or '')[:80])
+    return '', 204
+
+
+@auth_bp.route('/admin/actividad')
+@admin_required
+def admin_actividad():
+    _tabla()
+    session.setdefault('tk', secrets.token_hex(16))
+    filas = Actividad.query.all()
+    clics = [f for f in filas if f.tipo == 'clic']
+    ingresos = sorted((f for f in filas if f.tipo == 'ingreso'), key=lambda f: f.fecha, reverse=True)
+    usuarios = User.query.order_by(User.fecha_registro.desc()).all()
+    personas = []
+    for u in usuarios:
+        suyos = [f for f in ingresos if f.user_id == u.id]
+        gustos = Counter(f.detalle for f in clics if f.user_id == u.id)
+        personas.append((u, len(suyos), suyos[0].fecha if suyos else None, gustos.most_common(3)))
+    return render_template('actividad.html', personas=personas,
+                           top=Counter((f.detalle, f.pagina) for f in clics).most_common(15),
+                           ingresos=ingresos[:50], nombres={u.id: u.nombre_jugador or u.username for u in usuarios},
+                           ajuste=timedelta(hours=5), tk=session['tk'])
+
+
+@auth_bp.route('/admin/borrar/<int:uid>', methods=['POST'])
+@admin_required
+def admin_borrar(uid):
+    if not session.get('tk') or request.form.get('tk') != session['tk']:
+        abort(400)
+    u = db.session.get(User, uid)
+    if u and not u.is_admin:
+        _tabla()
+        Actividad.query.filter_by(user_id=uid).delete()
+        db.session.delete(u)
+        db.session.commit()
+    return redirect('/admin/actividad')
+
+
+@auth_bp.route('/socios')
+def socios():
+    if not current_user.is_authenticated:
+        return redirect('/entrar')
+    return render_template('socios.html')
+
+
+@auth_bp.route('/privacidad')
+def privacidad():
+    return render_template('privacidad.html')
