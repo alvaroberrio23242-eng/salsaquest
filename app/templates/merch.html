@@ -40,11 +40,9 @@ h3{font-size:30px;margin:24px 0 12px}
 <symbol id="instrumentos" viewBox="0 0 100 100"><path d="M28 14h44q14 36-6 74H34Q14 50 28 14z"/></symbol>
 </svg>
 {# Numero con indicativo, solo digitos #}
-{% set whatsapp = '' %}
+
 {# gen: damas, caballeros o todos. Ejemplo: {'gen':'damas','cat':'buzos','nombre':'...','precio':'...','foto':'img/x.jpg'} #}
-{% set productos = [] %}
-{% set ropa = [('buzos', 'Buzos'), ('camisas', 'Camisas personalizadas')] %}
-{% set areas = [('damas', 'Damas', ropa), ('caballeros', 'Caballeros', ropa), ('todos', 'Instrumentos', [('instrumentos', 'Instrumentos')])] %}
+
 <nav><a href="/">Volver al sitio</a><a href="#damas">Damas</a><a href="#caballeros">Caballeros</a><a href="#todos">Instrumentos</a></nav>
 <header class="hero"><h1>Merch Salsero</h1><p>Lleva la salsa puesta.</p></header>
 <div class="tiles">

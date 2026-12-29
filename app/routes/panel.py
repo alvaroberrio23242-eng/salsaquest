@@ -7,6 +7,7 @@ from flask_login import current_user, user_logged_in
 
 from app import db
 from app.models.actividad import Actividad
+from app.models.merch_product import MerchProduct
 from app.models.user import User
 from app.routes.auth import _demasiados_clics, admin_required, auth_bp
 
@@ -91,4 +92,18 @@ def privacidad():
 
 @auth_bp.route('/merch')
 def merch():
-    return render_template('merch.html')
+    productos = MerchProduct.query.filter_by(activo=True).all()
+    whatsapp = ''
+    ropa = [('buzos', 'Buzos'), ('camisas', 'Camisas personalizadas')]
+    areas = [
+        ('damas', 'Damas', ropa),
+        ('caballeros', 'Caballeros', ropa),
+        ('todos', 'Instrumentos', [('instrumentos', 'Instrumentos')]),
+    ]
+    return render_template(
+        'merch.html',
+        productos=productos,
+        whatsapp=whatsapp,
+        areas=areas,
+        ropa=ropa,
+    )
