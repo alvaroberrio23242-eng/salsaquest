@@ -81,9 +81,14 @@ def admin_borrar(uid):
 def socios():
     if not current_user.is_authenticated:
         return redirect('/entrar')
-    return render_template('socios.html')
+    return redirect('/merch')
 
 
 @auth_bp.route('/privacidad')
 def privacidad():
     return render_template('privacidad.html')
+
+
+@auth_bp.route('/merch')
+def merch():
+    return render_template('merch.html')
