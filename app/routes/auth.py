@@ -1,11 +1,47 @@
 # app/routes/auth.py
 
 import re
+import time
+from collections import defaultdict
 from datetime import timedelta
 from functools import wraps
 
 from flask import Blueprint, jsonify, redirect, render_template, request, url_for
 from flask_login import current_user, login_required, login_user, logout_user
+
+# --- Rate limit para /admin/login (Opcion B) ---
+_login_attempts: dict[str, list[float]] = defaultdict(list)
+_LOGIN_MAX_INTENTOS = 5
+_LOGIN_VENTANA_SEG = 300
+
+
+def _client_key() -> str:
+    """IP real del cliente. En Render viene en X-Forwarded-For (primer valor).
+    Fallback a remote_addr si no hay header."""
+    xff = request.headers.get('X-Forwarded-For', '')
+    if xff:
+        return xff.split(',')[0].strip()
+    return request.remote_addr or 'unknown'
+
+
+def _rate_limited(key: str) -> bool:
+    ahora = time.time()
+    intentos = [t for t in _login_attempts[key] if ahora - t < _LOGIN_VENTANA_SEG]
+    _login_attempts[key] = intentos
+    if len(_login_attempts) > 1000:
+        # purga simple para evitar crecimiento ilimitado
+        for k in list(_login_attempts.keys()):
+            if not _login_attempts[k]:
+                _login_attempts.pop(k, None)
+    return len(intentos) >= _LOGIN_MAX_INTENTOS
+
+
+def _registrar_intento(key: str) -> None:
+    _login_attempts[key].append(time.time())
+
+
+def _limpiar_intentos(key: str) -> None:
+    _login_attempts.pop(key, None)
 
 from app import db
 from app.models.user import User
@@ -247,6 +283,13 @@ def admin_login():
 
     error = None
     if request.method == 'POST':
+        key = _client_key()
+        if _rate_limited(key):
+            return render_template(
+                'admin_login.html',
+                error='Demasiados intentos. Espera 5 minutos.',
+            ), 429
+
         username = request.form.get('username', '')
         password = request.form.get('password', '')
         recordarme = request.form.get('remember') == 'on'
@@ -254,9 +297,11 @@ def admin_login():
         user = User.query.filter_by(username=username).first()
 
         if user and user.is_admin and user.check_password(password):
+            _limpiar_intentos(key)
             login_user(user, remember=recordarme)
             return redirect(url_for('auth_bp.admin_panel'))
 
+        _registrar_intento(key)
         error = 'Usuario o contraseña incorrectos, o esta cuenta no tiene acceso de administrador.'
 
     return render_template('admin_login.html', error=error)
