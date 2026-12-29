@@ -90,8 +90,30 @@ def privacidad():
     return render_template('privacidad.html')
 
 
+def _seed_merch_si_vacio():
+    """Si no hay productos activos, crea 6 de ejemplo. Idempotente."""
+    try:
+        if MerchProduct.query.filter_by(activo=True).count() > 0:
+            return
+        placeholder = 'img/cuba-flag.jpg'
+        productos = [
+            MerchProduct(nombre='Buzo SalsaQuest', precio=35.0, gen='damas', cat='buzos', foto=placeholder),
+            MerchProduct(nombre='Buzo Rumba', precio=38.0, gen='damas', cat='buzos', foto=placeholder),
+            MerchProduct(nombre='Camisa Cubanía', precio=28.0, gen='damas', cat='camisas', foto=placeholder),
+            MerchProduct(nombre='Buzo Salsero', precio=35.0, gen='caballeros', cat='buzos', foto=placeholder),
+            MerchProduct(nombre='Camisa Guayabera', precio=30.0, gen='caballeros', cat='camisas', foto=placeholder),
+            MerchProduct(nombre='Instrumento Salsero', precio=50.0, gen='todos', cat='instrumentos', foto=placeholder),
+        ]
+        db.session.add_all(productos)
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(f'[seed_merch_si_vacio] AVISO: {e}')
+
+
 @auth_bp.route('/merch')
 def merch():
+    _seed_merch_si_vacio()
     productos = MerchProduct.query.filter_by(activo=True).all()
     whatsapp = ''
     ropa = [('buzos', 'Buzos'), ('camisas', 'Camisas personalizadas')]
