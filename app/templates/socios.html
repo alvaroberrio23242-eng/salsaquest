@@ -9,7 +9,9 @@
 <h1 class="h4 text-warning">Hola, {{ current_user.nombre_jugador or current_user.username }}</h1>
 <div class="row g-3 my-2">
 {% for titulo in ['Eventos', 'Merch', 'Venta de instrumentos', 'Camisas personalizadas'] %}
+{% if titulo == 'Merch' %}<div class="col-12 col-sm-6"><a class="btn btn-outline-warning w-100 py-4 fw-bold" href="/merch">Merch</a></div>{% else %}
 <div class="col-12 col-sm-6"><button class="btn btn-outline-warning w-100 py-4 fw-bold" onclick="document.getElementById('aviso').textContent=this.firstChild.textContent.trim()+': muy pronto'">{{ titulo }}</button></div>
+{% endif %}
 {% endfor %}
 </div>
 <p id="aviso" class="text-center text-warning"></p>
