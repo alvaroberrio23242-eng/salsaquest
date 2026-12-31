@@ -1,3 +1,4 @@
+import os
 """
 Punto de entrada de la aplicación SalsaQuest.
 Inicializa la base de datos y levanta el servidor Flask / WSGI.
@@ -17,4 +18,4 @@ if __name__ == '__main__':
         db.create_all()
     
     # Ejecutar servidor de desarrollo
-    app.run(debug=True)
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
