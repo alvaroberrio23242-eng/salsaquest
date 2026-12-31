@@ -1,0 +1,31 @@
+{% set lista = noticias_carrusel() %}
+{% if lista %}
+<style>
+.nc{margin:24px 0;overflow:hidden}
+.nc h2{color:#ffc857;margin:0 0 4px}
+.nc-pista{display:flex;width:max-content;padding:16px 0}
+.nc-anda{animation:nc-izq {{ lista|length * 7 }}s linear infinite}
+.nc:hover .nc-pista,.nc:focus-within .nc-pista{animation-play-state:paused}
+@keyframes nc-izq{to{transform:translateX(-50%)}}
+.nc-card{flex:0 0 280px;margin-right:16px;padding:16px;border-radius:14px;background:rgba(120,120,120,.35);
+ border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);color:#fff;text-decoration:none;
+ transition:transform .25s,background .25s}
+.nc-card:hover,.nc-card:focus-visible{transform:scale(1.08);background:rgba(140,140,140,.55);color:#fff}
+.nc-card strong{display:block;font-size:1.05rem;line-height:1.3;margin-bottom:8px}
+.nc-card span{display:block;font-size:.9rem;color:#eee;margin-bottom:8px}
+.nc-card small{color:#ffc857}
+@media(prefers-reduced-motion:reduce){.nc{overflow-x:auto}.nc-anda{animation:none}.nc-copia{display:none}}
+</style>
+<section class="nc" aria-label="Noticias de salsa">
+  <h2>Noticias de salsa</h2>
+  <div class="nc-pista {{ 'nc-anda' if lista|length > 3 }}">
+    {% for copia in ([false, true] if lista|length > 3 else [false]) %}{% for n in lista %}
+    <a class="nc-card {{ 'nc-copia' if copia }}" href="{{ n.enlace }}" target="_blank" rel="noopener noreferrer"{% if copia %} tabindex="-1" aria-hidden="true"{% endif %}>
+      <strong>{{ n.titulo }}</strong>
+      {% if n.descripcion %}<span>{{ n.descripcion }}</span>{% endif %}
+      <small>{{ n.fuente }}, {{ n.fecha.strftime('%d/%m/%Y') }}</small>
+    </a>
+    {% endfor %}{% endfor %}
+  </div>
+</section>
+{% endif %}
