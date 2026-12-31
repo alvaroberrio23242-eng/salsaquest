@@ -55,8 +55,10 @@ def crear_app():
     from app.routes.auth import auth_bp
     from app.routes.content import content_bp
     from app.routes.main import main_bp
+    from app.routes.noticias import noticias_bp
     from app.routes.timeline import timeline_bp
 
+    app.register_blueprint(noticias_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(timeline_bp)
